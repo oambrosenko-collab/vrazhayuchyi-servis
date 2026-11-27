@@ -1,4 +1,8 @@
+"use client";
+
 import Image from "next/image";
+import * as React from "react";
+import { cn } from "@/components/ui";
 
 /**
  * Broken into fixed lines rather than left to wrap.
@@ -32,6 +36,25 @@ const PHOTO =
  * tells a visitor there is more below.
  */
 export function Hero() {
+  // Always above the fold, so there is no scroll to key the reveal off
+  // — it fires once, shortly after first paint, same `revealed` flip
+  // every other section uses on scroll. The lazy initializer still
+  // checks prefers-reduced-motion so that visitor sees the final state
+  // immediately rather than a motion they asked not to have.
+  const [revealed, setRevealed] = React.useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  React.useEffect(() => {
+    if (revealed) return;
+    // One frame so the browser paints the hidden state first — flipping
+    // in the same tick as mount would skip the transition entirely.
+    const raf = requestAnimationFrame(() => setRevealed(true));
+    return () => cancelAnimationFrame(raf);
+  }, [revealed]);
+
   return (
     /* From `lg` the content hangs off the bottom edge rather than
      * floating in the middle: centred, the gap down to the strip grows
@@ -80,22 +103,50 @@ export function Hero() {
           original single-button gap, on request. */}
       <div className="mx-auto w-full max-w-[96rem] px-[50px] py-[var(--space-16)] lg:pb-[12.25rem]">
         <div className="max-w-[56rem]">
-          <span className="text-[length:var(--text-xs)] uppercase tracking-[var(--tracking-label)] text-[var(--color-text-secondary)]">
+          <span
+            className={cn(
+              "inline-block text-[length:var(--text-xs)] uppercase tracking-[var(--tracking-label)] text-[var(--color-text-secondary)]",
+              "transition-all duration-700 ease-out",
+              revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[0.75rem]",
+            )}
+          >
             Вражаючий сервіс для ресторанів
           </span>
 
           {/* Uppercase at display size needs its own metrics: the line
               box set for sentence case leaves caps floating, and default
-              tracking spaces them too loosely once every letter is tall. */}
+              tracking spaces them too loosely once every letter is tall.
+
+              Each line drives in from the left on its own delay — the
+              same fade-and-shift every section uses on scroll, just
+              staggered per line and keyed off mount instead of
+              intersection, since the hero is never off-screen to
+              scroll into. */}
           <h1 className="mt-[var(--space-4)] text-[length:var(--text-display)] font-[var(--weight-bold)] uppercase leading-[1.05] tracking-[-0.01em] md:text-[3.25rem] lg:text-[4.25rem]">
-            {HEADLINE_LINES.map((line) => (
-              <span key={line} className="block">
+            {HEADLINE_LINES.map((line, i) => (
+              <span
+                key={line}
+                className={cn(
+                  "block transition-all duration-700 ease-out",
+                  revealed
+                    ? "opacity-100 translate-x-0"
+                    : "opacity-0 translate-x-[-1.5rem]",
+                )}
+                style={{ transitionDelay: `${100 + i * 110}ms` }}
+              >
                 {line}
               </span>
             ))}
           </h1>
 
-          <p className="mt-[var(--space-6)] max-w-[38rem] text-[var(--color-text-secondary)] md:text-[length:var(--text-h3)]">
+          <p
+            className={cn(
+              "mt-[var(--space-6)] max-w-[38rem] text-[var(--color-text-secondary)] md:text-[length:var(--text-h3)]",
+              "transition-all duration-700 ease-out",
+              revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[0.75rem]",
+            )}
+            style={{ transitionDelay: "450ms" }}
+          >
             Платформа навчає команду сервісу, в основі якого турбота про
             гостя: увага до того, що людині потрібно зараз, і трохи більше,
             ніж вона очікує. Вхідний курс дає цей рівень новим працівникам,
@@ -103,7 +154,14 @@ export function Hero() {
             що враження від залу не слабшає з місяцями.
           </p>
 
-          <div className="mt-[var(--space-8)] flex flex-col gap-[var(--space-3)] sm:flex-row">
+          <div
+            className={cn(
+              "mt-[var(--space-8)] flex flex-col gap-[var(--space-3)] sm:flex-row",
+              "transition-all duration-700 ease-out",
+              revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[0.75rem]",
+            )}
+            style={{ transitionDelay: "550ms" }}
+          >
             <a
               href="#request"
               className="tap inline-flex items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-accent)] px-[var(--space-6)] font-[var(--weight-semibold)] text-[var(--color-text-on-accent)] hover:bg-[var(--color-accent-hover)]"

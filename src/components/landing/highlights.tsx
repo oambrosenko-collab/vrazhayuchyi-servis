@@ -115,7 +115,12 @@ export function Highlights() {
           observer.disconnect();
         }
       },
-      { threshold: 0.1 },
+      // Same thresholds as `Section`: without the bottom `rootMargin`,
+      // this panel — which already rides up over the hero's own bottom
+      // edge by design — counts as "in view" the instant it mounts on
+      // most screens, before any scrolling happens, so the reveal fired
+      // with no visible motion to speak of.
+      { threshold: 0.12, rootMargin: "0px 0px -10% 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -141,28 +146,32 @@ export function Highlights() {
      * bury the next heading, so there it keeps a modest overlap and stays
      * in flow.
      *
-     * The entrance animation lives on this innermost grid, not on either
+     * The entrance animation lives on the four cards, not on either
      * wrapper above: those two carry the static `-translate-y-1/2` seam
      * positioning, and animating that same property here would fight it.
-     * A transform on this box composes independently of its ancestors', so
-     * it can slide up from below on its own without touching the seam
-     * math. */
+     * A transform on the cards composes independently of their ancestors',
+     * so they can slide up from below on their own without touching the
+     * seam math. */
     <div className="relative z-10 -mt-[var(--space-12)] px-[50px] md:-mt-[var(--space-16)] lg:mt-0 lg:h-0">
       <div className="mx-auto w-full max-w-[96rem] lg:-translate-y-1/2">
         <div
           ref={ref}
-          className={
-            "grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-border)] sm:grid-cols-2 lg:grid-cols-4 " +
-            "transition-all duration-700 ease-out " +
-            (revealed
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-[2.5rem]")
-          }
+          className="grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-border)] sm:grid-cols-2 lg:grid-cols-4"
         >
-          {ITEMS.map((item) => (
+          {/* Each card carries its own delay off the shared `revealed`
+              flip, so the row cascades in left to right instead of
+              popping as one flat block. */}
+          {ITEMS.map((item, i) => (
             <div
               key={item.title}
-              className="flex flex-col items-center bg-[var(--color-surface)] p-[var(--space-6)] text-center"
+              className={
+                "flex flex-col items-center bg-[var(--color-surface)] p-[var(--space-6)] text-center " +
+                "transition-all duration-700 ease-out " +
+                (revealed
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-[1.5rem]")
+              }
+              style={{ transitionDelay: revealed ? `${i * 90}ms` : "0ms" }}
             >
               {item.icon}
               <h2 className="mt-[var(--space-4)] text-[length:var(--text-h3)] font-[var(--weight-semibold)]">
