@@ -66,7 +66,7 @@ export function Section({
       ref={ref}
       id={id}
       className={cn(
-        "scroll-mt-[4rem] px-[var(--space-4)]",
+        "scroll-mt-[4rem] px-[50px]",
         "py-[var(--space-section)] md:py-[var(--space-section-lg)]",
         "transition-all duration-700 ease-out",
         revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[1.5rem]",

@@ -78,7 +78,7 @@ export function Hero() {
           over the hero (~94px) and leaves roughly two buttons' height of
           air above it — nudged up one button's height (44px) from the
           original single-button gap, on request. */}
-      <div className="mx-auto w-full max-w-[96rem] px-[var(--space-4)] py-[var(--space-16)] lg:pb-[12.25rem]">
+      <div className="mx-auto w-full max-w-[96rem] px-[50px] py-[var(--space-16)] lg:pb-[12.25rem]">
         <div className="max-w-[56rem]">
           <span className="text-[length:var(--text-xs)] uppercase tracking-[var(--tracking-label)] text-[var(--color-text-secondary)]">
             Вражаючий сервіс для ресторанів

@@ -22,7 +22,7 @@ const ILLUSTRATION = "/images/footer-waiters-v2.png";
 export function SiteFooter() {
   return (
     <footer className="flex flex-col bg-[var(--color-bg)]">
-      <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-[var(--space-4)] px-[var(--space-4)] pt-[var(--space-4)] sm:flex-row sm:items-start sm:justify-between">
+      <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-[var(--space-4)] px-[50px] pt-[var(--space-4)] sm:flex-row sm:items-start sm:justify-between">
         <nav className="order-2 flex gap-[var(--space-6)] text-[length:var(--text-sm)] text-[var(--color-text-secondary)] sm:order-1">
           <a
             href="#pricing"
@@ -69,7 +69,7 @@ export function SiteFooter() {
           `items-end` puts the picture's own bottom edge flush on the same
           line as the heading's — no extra offset past that: the image's
           bottom IS the line both sit on. */}
-      <div className="mx-auto mt-[var(--space-2)] flex w-full max-w-[96rem] flex-col items-end gap-[var(--space-4)] px-[var(--space-4)] pb-[var(--space-8)] md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto mt-[var(--space-2)] flex w-full max-w-[96rem] flex-col items-end gap-[var(--space-4)] px-[50px] pb-[var(--space-8)] md:flex-row md:items-end md:justify-between">
         <h2 className="flex w-full flex-1 flex-col text-[length:clamp(2.25rem,6vw,4.5rem)] font-[var(--weight-bold)] opacity-60">
           <span className="leading-[1]">Вражаючий</span>
           <span className="-mt-[0.18em] leading-[1]">сервіс</span>

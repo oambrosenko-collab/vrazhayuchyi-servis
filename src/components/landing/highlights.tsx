@@ -147,7 +147,7 @@ export function Highlights() {
      * A transform on this box composes independently of its ancestors', so
      * it can slide up from below on its own without touching the seam
      * math. */
-    <div className="relative z-10 -mt-[var(--space-12)] px-[var(--space-4)] md:-mt-[var(--space-16)] lg:mt-0 lg:h-0">
+    <div className="relative z-10 -mt-[var(--space-12)] px-[50px] md:-mt-[var(--space-16)] lg:mt-0 lg:h-0">
       <div className="mx-auto w-full max-w-[96rem] lg:-translate-y-1/2">
         <div
           ref={ref}
